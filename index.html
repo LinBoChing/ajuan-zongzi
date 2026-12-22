@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8b3e20">
+<meta name="description" content="肉粽店每日推廣、客戶與訂單管理">
+<link rel="manifest" href="manifest.webmanifest">
+<title>肉粽引流小幫手</title>
+<style>
+:root{--brown:#8b3e20;--cream:#fff8ee;--ink:#2e211b;--muted:#806f64;--line:#eadbcb;--green:#287a4b}
+*{box-sizing:border-box}body{margin:0;background:#f7f1e9;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:linear-gradient(135deg,#713019,#a9552d);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+header .eyebrow{font-size:12px;opacity:.8}h1{font-size:23px;margin:5px 0}header p{font-size:13px;margin:5px 0 0;opacity:.9}
+main{max-width:760px;margin:auto;padding:14px 14px 40px}.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
+.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 15px;white-space:nowrap;color:var(--ink);font-weight:650}.tab.active{background:var(--brown);color:white;border-color:var(--brown)}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 3px 12px #56351a08}
+.kpi .label{font-size:12px;color:var(--muted)}.kpi strong{display:block;font-size:26px;margin-top:4px}.kpi small{font-size:11px;color:var(--muted)}
+h2{font-size:17px;margin:4px 0 12px}h3{font-size:14px;margin:0 0 8px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fffdf9;font:inherit;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--brown);color:white;font:inherit;font-weight:650;cursor:pointer}.secondary{background:#f1e7dc;color:var(--brown)}.danger{background:#a93434}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}.pill{display:inline-block;background:#f6e8d9;color:#7c3b20;padding:4px 8px;border-radius:99px;font-size:11px}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0e7dd;font-size:13px}.item:last-child{border:0}.item b{display:block}.item small{color:var(--muted)}
+progress{width:100%;height:12px;accent-color:var(--green)}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:600px){main{padding-top:20px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">每日推廣・客戶・訂單一站管理</div><h1>🌾 肉粽引流小幫手</h1><p>苗栗通霄白東 7-1 號｜拱天宮旁｜傳統肉粽 NT$45</p></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="home">今日總覽</button><button class="tab" data-tab="orders">訂單管理</button><button class="tab" data-tab="marketing">AI 推廣文案</button><button class="tab" data-tab="settings">店家設定</button>
+</nav>
+<section id="home" class="panel active">
+<div class="grid">
+<div class="card kpi"><span class="label">今日潛在客人</span><strong id="leads">0</strong><small>目標 100 位</small></div>
+<div class="card kpi"><span class="label">今日訂單</span><strong id="todayOrders">0</strong><small>以新增訂單統計</small></div>
+<div class="card kpi"><span class="label">今日銷售顆數</span><strong id="todayQty">0</strong><small>顆</small></div>
+<div class="card kpi"><span class="label">今日營業額</span><strong id="todayRevenue">$0</strong><small>按訂單金額計算</small></div>
+</div>
+<div class="card"><h2>每日 100 位客源進度</h2><div style="display:flex;justify-content:space-between;font-size:12px"><span>今日記錄的潛在客人</span><b id="progressText">0 / 100</b></div><progress id="progress" max="100" value="0"></progress><p class="note">「潛在客人」請依實際詢價、私訊、電話或到店客流記錄。廣告曝光不等於客人，本 App 不會虛報人數。</p><label>新增今日潛在客人數</label><input id="leadInput" type="number" min="1" value="1"><div class="actions"><button id="addLead">＋ 記錄客源</button><button class="secondary" id="resetDay">今日數字歸零</button></div></div>
+<div class="card"><h2>最近訂單</h2><div id="recentOrders" class="empty">目前尚無訂單</div></div>
+<div class="card"><h2>今天可以做的推廣</h2><div class="item"><span><b>Google 商家檔案</b><small>建立免費店家資訊、營業時間及照片</small></span><span class="pill">免費</span></div><div class="item"><span><b>在地社團分享</b><small>通霄、白沙屯及苗栗在地社團，遵守社團規範</small></span><span class="pill">免費</span></div><div class="item"><span><b>熟客轉介紹</b><small>請客人分享訂購資訊，不要大量洗版</small></span><span class="pill">免費</span></div></div>
+</section>
+<section id="orders" class="panel">
+<div class="card"><h2>新增訂單</h2>
+<label>客戶姓名／稱呼</label><input id="customer" placeholder="例如：王先生">
+<label>聯絡電話或 LINE（選填）</label><input id="contact" placeholder="聯絡方式">
+<label>選擇品項</label><select id="product"><option value="油飯肉粽" data-price="45">油飯肉粽 NT$45</option><option value="加蛋黃" data-price="55">加蛋黃 NT$55（需預訂）</option><option value="頂配全蛋黃、肉多" data-price="65">頂配全蛋黃、肉多 NT$65（需預訂）</option></select>
+<label>訂購顆數</label><input id="qty" type="number" min="1" value="10">
+<label>交貨方式</label><select id="delivery"><option>店面自取</option><option>冷凍宅配（貨到付款，運費自付）</option></select>
+<label>備註／取貨日期</label><input id="memo" placeholder="例如：12/24 下午取貨">
+<div class="item"><span id="unitPrice">單價 NT$45</span><b id="orderTotal">NT$450</b></div>
+<button id="saveOrder">儲存訂單</button></div>
+<div class="card"><h2>所有訂單</h2><div id="allOrders" class="empty">尚無訂單</div><div class="actions"><button class="secondary" id="exportCsv">匯出 CSV</button></div></div>
+</section>
+<section id="marketing" class="panel">
+<div class="card"><h2>阿娟姐油飯肉粽｜價目表</h2><div class="item"><span>油飯肉粽</span><b>NT$45</b></div><div class="item"><span>加蛋黃（需預訂）</span><b>NT$55</b></div><div class="item"><span>頂配全蛋黃、肉多（需預訂）</span><b>NT$65</b></div><p class="note">電話：0919-720801｜LINE：@207cayfv｜Facebook：阿娟姐油飯肉粽。冷凍宅配、貨到付款，運費自付。</p></div>
+<div class="card"><h2>今日宣傳文案</h2><p class="note">根據店家資料產生可複製的宣傳內容。請先確認供應量、營業時間與實際照片，再發布。</p><textarea id="copyText"></textarea><div class="actions"><button id="copyBtn">複製文案</button><button class="secondary" id="shareBtn">分享</button><button class="secondary" id="newCopy">換一版文案</button></div></div>
+<div class="card"><h2>推廣追蹤</h2><label>今天從哪裡來的客人（選擇來源）</label><select id="source"><option>Facebook 在地社團</option><option>Facebook 粉絲專頁</option><option>LINE 分享</option><option>Google 搜尋／地圖</option><option>熟客介紹</option><option>路過到店</option><option>其他</option></select><label>本次新增潛在客人數</label><input id="sourceCount" type="number" min="1" value="1"><button id="addSource">記錄來源成效</button><div id="sourceStats" class="note" style="margin-top:10px"></div></div>
+</section>
+<section id="settings" class="panel">
+<div class="card"><h2>店家資料</h2><label>店家名稱</label><input id="shopName" value="阿娟姐油飯肉粽"><label>地址</label><input id="shopAddress" value="苗栗縣通霄鎮白東7-1號（拱天宮旁）"><label>電話／LINE 訂購方式</label><input id="shopContact" value="電話：0919-720801｜LINE：@207cayfv｜Facebook：阿娟姐油飯肉粽"><label>營業時間</label><input id="hours" placeholder="例如：每日 08:00–18:00（請填實際時間）"><label>單價（元／顆）</label><input id="price" type="number" min="1" value="45"><button id="saveSettings">儲存店家資料</button><p class="note">資料目前保存在這台手機的瀏覽器。清除瀏覽資料或換手機可能造成資料遺失；V1 尚未提供雲端同步。</p></div>
+<div class="card"><h2>資料備份</h2><p class="note">定期下載備份，避免手機資料遺失。</p><button class="secondary" id="backup">下載資料備份</button></div>
+<div class="card"><h2>重要說明</h2><p class="note">這是可操作的 V1 店務工具，不會在背景自動替你發布廣告、私訊陌生人或保證每天帶來 100 位客人。要實現跨裝置同步及排程發布，後續需串接雲端資料庫與平台正式 API，並取得帳號授權。零廣告費可以做內容與在地社群推廣，但觸及和訂單仍需實際測試。</p></div>
+</section>
+<footer>阿娟姐油飯肉粽推廣小幫手 V1.1 · 資料存在本機瀏覽器</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), key='zongzi_app_v1';
+let db=JSON.parse(localStorage.getItem(key)||'{"orders":[],"leads":{},"sources":{},"settings":{"shopName":"阿娟姐油飯肉粽","shopAddress":"苗栗縣通霄鎮白東7-1號（拱天宮旁）","shopContact":"電話：0919-720801｜LINE：@207cayfv｜Facebook：阿娟姐油飯肉粽","hours":"","price":45}}');
+const day=()=>new Date().toLocaleDateString('sv-SE');
+function save(){localStorage.setItem(key,JSON.stringify(db));render()}
+function todayLead(){return db.leads[day()]||0}
+function money(n){return 'NT$'+Number(n||0).toLocaleString('zh-TW')}
+function render(){
+ const todays=db.orders.filter(o=>o.date===day());
+ $('leads').textContent=todayLead();$('todayOrders').textContent=todays.length;
+ $('todayQty').textContent=todays.reduce((s,o)=>s+o.qty,0);
+ $('todayRevenue').textContent=money(todays.reduce((s,o)=>s+o.total,0));
+ $('progress').value=Math.min(100,todayLead());$('progressText').textContent=todayLead()+' / 100';
+ $('recentOrders').innerHTML=todays.length?todays.slice(-5).reverse().map(o=>`<div class="item"><span><b>${esc(o.name||'未填姓名')} · ${esc(o.product||'油飯肉粽')} · ${o.qty} 顆</b><small>${esc(o.delivery)} · ${o.time}</small></span><b>${money(o.total)}</b></div>`).join(''):'目前尚無訂單';
+ $('allOrders').innerHTML=db.orders.length?db.orders.slice().reverse().map((o,i)=>`<div class="item"><span><b>${esc(o.name||'未填姓名')} · ${esc(o.product||'油飯肉粽')} · ${o.qty} 顆</b><small>${o.date} · ${esc(o.delivery)} · ${esc(o.contact||'')}</small></span><b>${money(o.total)}</b></div>`).join(''):'尚無訂單';
+ $('sourceStats').innerHTML=Object.keys(db.sources).length?Object.entries(db.sources).map(([k,v])=>`${esc(k)}：${v} 位`).join('　｜　'):'尚無來源紀錄';
+ $('price').value=db.settings.price;$('shopName').value=db.settings.shopName;$('shopAddress').value=db.settings.shopAddress;$('shopContact').value=db.settings.shopContact;$('hours').value=db.settings.hours;
+ makeCopy();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function makeCopy(){
+ const s=db.settings, name=s.shopName||'阿娟姐油飯肉粽';
+ const variants=[
+ `🥢 想吃香噴噴的油飯肉粽嗎？\n${name}，每顆 NT$45 起！\n📍 ${s.shopAddress}\n📞 0919-720801｜LINE @207cayfv\n可店面自取，也可冷凍宅配（貨到付款，運費自付）。加蛋黃及頂配款需預訂！`,
+ `白沙屯、通霄附近的朋友看過來！🌾\n阿娟姐油飯肉粽：油飯肉粽 NT$45、加蛋黃 NT$55、頂配全蛋黃肉多 NT$65。\n📍 ${s.shopAddress}\n☎ 0919-720801｜LINE @207cayfv\n第 2、3 項需預訂；冷凍宅配貨到付款，運費自付。歡迎分享給親友！`,
+ `今天想來點通霄在地好滋味嗎？😋\n阿娟姐油飯肉粽，油飯肉粽每顆 NT$45。\n加蛋黃 NT$55、頂配全蛋黃肉多 NT$65（皆需預訂）。\n📍 ${s.shopAddress}\n☎ 0919-720801｜LINE @207cayfv\n冷凍宅配貨到付款，運費自付。`
+ ];
+ $('copyText').value=variants[Math.floor(Math.random()*variants.length)];
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+$('addLead').onclick=()=>{let n=Math.max(1,Number($('leadInput').value)||1);db.leads[day()]=todayLead()+n;save()};
+$('resetDay').onclick=()=>{if(confirm('確定將今日客源數字歸零？')){db.leads[day()]=0;save()}};
+function updateOrderTotal(){const p=Number($('product').selectedOptions[0].dataset.price);$('unitPrice').textContent='單價 NT$'+p;$('orderTotal').textContent=money(Number($('qty').value||0)*p)}$('qty').oninput=updateOrderTotal;$('product').onchange=updateOrderTotal;
+$('saveOrder').onclick=()=>{let q=Number($('qty').value),p=Number($('product').selectedOptions[0].dataset.price),product=$('product').value;if(!q||q<1)return alert('請輸入正確顆數');db.orders.push({name:$('customer').value,contact:$('contact').value,product,unitPrice:p,qty:q,total:q*p,delivery:$('delivery').value,memo:$('memo').value,date:day(),time:new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})});$('customer').value='';$('contact').value='';$('memo').value='';save();alert('訂單已儲存')};
+$('saveSettings').onclick=()=>{db.settings={shopName:$('shopName').value,shopAddress:$('shopAddress').value,shopContact:$('shopContact').value,hours:$('hours').value,price:Number($('price').value)||45};save();alert('店家資料已儲存')};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('copyText').value);alert('已複製文案')}catch(e){$('copyText').select();alert('請長按選取並複製文案')}};
+$('shareBtn').onclick=async()=>{if(navigator.share){try{await navigator.share({text:$('copyText').value})}catch(e){}}else{$('copyBtn').click()}};
+$('newCopy').onclick=makeCopy;
+$('addSource').onclick=()=>{let n=Number($('sourceCount').value)||0;if(n<1)return;let k=$('source').value;db.sources[k]=(db.sources[k]||0)+n;db.leads[day()]=todayLead()+n;save()};
+$('exportCsv').onclick=()=>{let rows=[['日期','姓名','聯絡方式','品項','單價','顆數','金額','交貨方式','備註'],...db.orders.map(o=>[o.date,o.name,o.contact,o.product,o.unitPrice,o.qty,o.total,o.delivery,o.memo])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('肉粽訂單.csv',csv,'text/csv;charset=utf-8')};
+$('backup').onclick=()=>download('肉粽App備份.json',JSON.stringify(db,null,2),'application/json');
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+render();
+</script>
+</body></html>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
