@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8b3e20">
-<meta name="description" content="肉粽店每日推廣、客戶與訂單管理">
+<meta name="description" content="阿娟姐油飯肉粽官方推廣與管理，線上訂購請使用官方訂購表單">
 <link rel="manifest" href="manifest.webmanifest">
-<title>阿娟姐油飯肉粽｜官方訂購與管理</title>
+<title>阿娟姐油飯肉粽｜推廣管理</title>
 <style>
 :root{--brown:#8b3e20;--cream:#fff8ee;--ink:#2e211b;--muted:#806f64;--line:#eadbcb;--green:#287a4b}
 *{box-sizing:border-box}body{margin:0;background:#f7f1e9;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
-header{background:linear-gradient(135deg,#713019,#a9552d);color:white;padding:25px 18px 29px;border-radius:0 0 24px 24px}
-header .eyebrow{font-size:12px;opacity:.8}h1{font-size:30px;font-weight:850;letter-spacing:1px;margin:7px 0 5px;text-shadow:0 1px 1px #0002}header p{font-size:13px;font-weight:650;margin:6px 0 0;opacity:1}
+header{background:linear-gradient(135deg,#713019,#a9552d);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+header .eyebrow{font-size:12px;opacity:.8}h1{font-size:23px;margin:5px 0}header p{font-size:13px;margin:5px 0 0;opacity:.9}
 main{max-width:760px;margin:auto;padding:14px 14px 40px}.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 14px}
 .tab{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 15px;white-space:nowrap;color:var(--ink);font-weight:650}.tab.active{background:var(--brown);color:white;border-color:var(--brown)}
 .panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -24,11 +24,15 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--brown);col
 .item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0e7dd;font-size:13px}.item:last-child{border:0}.item b{display:block}.item small{color:var(--muted)}
 progress{width:100%;height:12px;accent-color:var(--green)}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.order-hero{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;background:#fff4d8;color:#78351c;text-decoration:none;font-weight:850;font-size:17px;padding:12px 22px;border-radius:999px;box-shadow:0 3px 12px #3c170b35}
+.order-card{background:#fff4d8;border:2px solid #e9bd73}
+.order-link{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#9a3f20;color:#fff;border-radius:12px;padding:14px 16px;font-weight:800;font-size:16px;margin-top:10px}
+
 @media(min-width:600px){main{padding-top:20px}.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="eyebrow">阿娟姐油飯肉粽｜官方店家管理</div><h1>🌾 阿娟姐油飯肉粽</h1><p>苗栗通霄白東 7-1 號｜拱天宮旁｜油飯肉粽 NT$45 起</p></header>
+<header><div class="eyebrow">阿娟姐油飯肉粽｜官方推廣與管理</div><h1>🌾 阿娟姐油飯肉粽</h1><p>苗栗縣通霄鎮白東7-1號｜白沙屯拱天宮旁｜油飯肉粽 NT$45 起</p><a class="order-hero" href="https://docs.google.com/forms/d/e/1FAIpQLScv3W7M6KaUVJhZTWqJ14XIrHFURTpVHLpd1-VultOukI6JYQ/viewform" target="_blank" rel="noopener">🛒 立即線上訂購</a></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="home">今日總覽</button><button class="tab" data-tab="orders">訂單管理</button><button class="tab" data-tab="marketing">AI 推廣文案</button><button class="tab" data-tab="settings">店家設定</button>
@@ -66,7 +70,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <div class="card"><h2>資料備份</h2><p class="note">定期下載備份，避免手機資料遺失。</p><button class="secondary" id="backup">下載資料備份</button></div>
 <div class="card"><h2>重要說明</h2><p class="note">這是可操作的 V1 店務工具，不會在背景自動替你發布廣告、私訊陌生人或保證每天帶來 100 位客人。要實現跨裝置同步及排程發布，後續需串接雲端資料庫與平台正式 API，並取得帳號授權。零廣告費可以做內容與在地社群推廣，但觸及和訂單仍需實際測試。</p></div>
 </section>
-<footer>阿娟姐油飯肉粽推廣小幫手 V1.2 · 資料存在本機瀏覽器</footer>
+<footer>阿娟姐油飯肉粽推廣小幫手 V1.1 · 資料存在本機瀏覽器</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id), key='zongzi_app_v1';
